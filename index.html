@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101318"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Дневник питания</title>
+<style>
+:root{color-scheme:dark;--bg:#101318;--panel:#1a2029;--muted:#9aa5b4;--line:#2b3441;--accent:#a7e36b;--text:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:680px;margin:auto}.top{padding:24px 2px 18px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.13em;text-transform:uppercase}.top h1{font-size:30px;margin:7px 0}.muted{color:var(--muted)}.datebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 18px}.datebar input{max-width:170px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.metric{background:#121820;border-radius:12px;padding:11px 8px}.metric b{display:block;font-size:19px;margin-top:4px}.metric span{font-size:11px;color:var(--muted)}.bar{height:7px;background:#303a47;border-radius:10px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--accent);width:0}h2{font-size:18px;margin:0 0 13px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}input,select,button{font:inherit}input,select{width:100%;background:#111720;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}button{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:#15200d;font-weight:700;cursor:pointer}.secondary{background:#293342;color:var(--text)}.danger{background:#42252b;color:#ffb8c0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.meal{border-top:1px solid var(--line);padding:13px 0}.meal:first-of-type{border:0}.entry{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #29313b}.entry small{display:block;color:var(--muted);margin-top:4px}.entry button{padding:7px 10px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:20px 8px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.photo{border:1px dashed #596779;border-radius:13px;padding:14px;text-align:center}.photo input{border:0;padding:8px}.hidden{display:none!important}@media(max-width:390px){.totals{grid-template-columns:repeat(2,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main>
+<header class="top"><div class="eyebrow">Личный трекер</div><h1>Дневник питания</h1><div class="muted">Еда, калории и баланс за день</div></header>
+<div class="datebar"><div><b id="dayTitle">Сегодня</b><div class="muted" id="daySubtitle"></div></div><input id="day" type="date" aria-label="Дата дневника"></div>
+<section class="panel"><h2>Итого за день</h2><div class="totals">
+<div class="metric"><span>Калории</span><b id="kcal">0</b><span>ккал</span></div><div class="metric"><span>Белки</span><b id="protein">0 г</b><span>грамм</span></div><div class="metric"><span>Жиры</span><b id="fat">0 г</b><span>грамм</span></div><div class="metric"><span>Углеводы</span><b id="carbs">0 г</b><span>грамм</span></div></div><div class="bar"><i id="progress"></i></div><div class="hint" id="goalText">Цель по калориям не задана.</div></section>
+<section class="panel"><h2>Добавить приём пищи</h2>
+<div class="grid2"><div><label for="meal">Приём пищи</label><select id="meal"><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option></select></div><div><label for="time">Время</label><input id="time" type="time"></div></div>
+<label for="food">Название продукта или блюда</label><input id="food" placeholder="Например, гречка варёная">
+<div class="grid4"><div><label for="weight">Вес, г</label><input id="weight" type="number" min="1" value="100"></div><div><label for="cal">Ккал / 100 г</label><input id="cal" type="number" min="0" value="110"></div><div><label for="p">Белки</label><input id="p" type="number" min="0" step=".1" value="3.6"></div><div><label for="f">Жиры</label><input id="f" type="number" min="0" step=".1" value="1.1"></div></div>
+<div class="grid2"><div><label for="c">Углеводы / 100 г</label><input id="c" type="number" min="0" step=".1" value="21.3"></div><div><label for="fiber">Клетчатка / 100 г</label><input id="fiber" type="number" min="0" step=".1" value="2.7"></div></div>
+<div class="photo"><label for="photo">Фотография блюда (пока для прикрепления к записи)</label><input id="photo" type="file" accept="image/*" capture="environment"><div class="hint">На этом этапе фото сохраняется вместе с записью; автоматическое распознавание ещё не подключено.</div></div>
+<div class="actions"><button id="add">Добавить в дневник</button><button class="secondary" id="clear">Очистить поля</button></div>
+<p class="hint">Пищевая ценность вводится на 100 г, приложение пересчитает её по указанному весу. Значения можно исправить вручную.</p>
+</section>
+<section class="panel"><h2>Записи за день</h2><div id="entries" class="empty">Пока записей нет.</div></section>
+<section class="panel"><h2>Настройки</h2><label for="goal">Дневная цель, ккал</label><input id="goal" type="number" min="0" placeholder="Например, 2000"><div class="actions"><button class="secondary" id="export">Экспорт дневника</button><label class="secondary" style="display:inline-block;padding:12px 15px;border-radius:12px;color:var(--text);margin:0">Импорт<input id="import" type="file" accept="application/json" class="hidden"></label></div><p class="hint">Записи хранятся локально в браузере на этом устройстве. Экспортируйте резервную копию, чтобы не потерять историю.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), KEY='foodDiary.v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"entries":[],"goal":0}');
+let photoData='';
+const today=()=>new Date().toLocaleDateString('en-CA');
+$('day').value=today();$('time').value=new Date().toTimeString().slice(0,5);$('goal').value=data.goal||'';
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function num(id){return Math.max(0,Number($(id).value)||0)}
+$('photo').addEventListener('change',e=>{const file=e.target.files[0];if(!file){photoData='';return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(file)});
+$('goal').addEventListener('change',()=>{data.goal=num('goal');save()});
+$('add').onclick=()=>{const name=$('food').value.trim();if(!name){$('food').focus();return}data.entries.push({id:crypto.randomUUID(),date:$('day').value,meal:$('meal').value,time:$('time').value,name,weight:num('weight'),cal:num('cal'),p:num('p'),f:num('f'),c:num('c'),fiber:num('fiber'),photo:photoData});photoData='';$('photo').value='';$('food').value='';save()};
+$('clear').onclick=()=>{['food','weight','cal','p','f','c','fiber'].forEach((id)=>$(id).value=({weight:100,cal:110,p:3.6,f:1.1,c:21.3,fiber:2.7}[id]??''));photoData='';$('photo').value=''};
+$('day').addEventListener('change',render);
+function totals(items){return items.reduce((a,x)=>{const m=x.weight/100;a.k+=x.cal*m;a.p+=x.p*m;a.f+=x.f*m;a.c+=x.c*m;return a},{k:0,p:0,f:0,c:0})}
+function render(){const date=$('day').value;const items=data.entries.filter(x=>x.date===date);const t=totals(items);$('dayTitle').textContent=date===today()?'Сегодня':'Выбранный день';$('daySubtitle').textContent=new Date(date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});$('kcal').textContent=Math.round(t.k);$('protein').textContent=t.p.toFixed(1)+' г';$('fat').textContent=t.f.toFixed(1)+' г';$('carbs').textContent=t.c.toFixed(1)+' г';$('progress').style.width=data.goal?Math.min(100,t.k/data.goal*100)+'%':'0%';$('goalText').textContent=data.goal?'Цель: '+data.goal+' ккал · '+Math.round(t.k/data.goal*100)+'%':'Цель по калориям не задана.';
+const root=$('entries');root.innerHTML='';if(!items.length){root.className='empty';root.textContent='Пока записей нет.';return}root.className='';
+['Завтрак','Обед','Ужин','Перекус'].forEach(meal=>{const group=items.filter(x=>x.meal===meal);if(!group.length)return;const h=document.createElement('div');h.className='meal';const title=document.createElement('b');title.textContent=meal;h.append(title);group.forEach(x=>{const row=document.createElement('div');row.className='entry';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=x.name;const small=document.createElement('small');small.textContent=x.time+' · '+x.weight+' г · '+Math.round(x.cal*x.weight/100)+' ккал'+(x.photo?' · фото прикреплено':'');info.append(strong,small);const del=document.createElement('button');del.className='danger';del.textContent='Удалить';del.onclick=()=>{data.entries=data.entries.filter(y=>y.id!==x.id);save()};row.append(info,del);h.append(row)});root.append(h)})}
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='food-diary-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('import').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.entries))throw Error();data=d;save();$('goal').value=data.goal||'';alert('Резервная копия загружена')}catch{alert('Не удалось прочитать файл резервной копии')}};r.readAsText(f)};
+render();
+</script></body></html>
